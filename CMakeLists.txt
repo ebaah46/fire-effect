@@ -49,7 +49,7 @@ qt_add_qml_module(fire_effect
 
 qt_finalize_executable(fire_effect)
 
-add_compile_options($<$<CONFIG:Release>:-Werror>)
+target_compile_options(fire_effect PRIVATE $<$<CONFIG:Release>:-Werror>)
 
 if(ENABLE_ASAN)
     target_compile_options(fire_effect PRIVATE -fsanitize=address -fno-omit-frame-pointer)
