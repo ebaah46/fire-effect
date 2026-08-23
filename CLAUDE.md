@@ -50,3 +50,5 @@ Before presenting the final code to the user, you MUST internally review your ge
    - *If yes, move that logic to Model.*
 3. **Clean Output:** Are there commented-out blocks of code or TODOs left in the files?
    - *If yes, remove them. Provide only the final, clean implementation.*
+4. **Build Verification:** Can the code be built successfully?
+   - *If no, fix the build issues before outputting the code.*
