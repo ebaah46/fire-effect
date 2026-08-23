@@ -10,7 +10,6 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Export compile_commands.json for IDE code intelligence (clangd, etc.).
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(ENABLE_ASAN "Enable AddressSanitizer" OFF)
@@ -23,7 +22,6 @@ qt_standard_project_setup()
 qt_add_executable(fire_effect MANUAL_FINALIZATION
     src/main.cpp
     src/model/fire_model.cpp
-    src/controller/fire_controller.cpp
 )
 
 target_include_directories(fire_effect PRIVATE
@@ -41,11 +39,11 @@ target_link_libraries(fire_effect PRIVATE
 qt_add_qml_module(fire_effect
     URI FireEffect
     VERSION 1.0
-    RESOURCE_PREFIX "/qt/qml"
-    NO_GENERATE_EXTRA_QMLDIRS
     QML_FILES
         qml/Main.qml
-    )
+    SOURCES
+        src/controller/fire_controller.cpp
+)
 
 qt_finalize_executable(fire_effect)
 
