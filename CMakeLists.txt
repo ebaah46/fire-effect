@@ -60,3 +60,11 @@ if(ENABLE_UBSAN)
     target_compile_options(fire_effect PRIVATE -fsanitize=undefined)
     target_link_options(fire_effect PRIVATE -fsanitize=undefined)
 endif()
+
+
+option(BUILD_TESTING "Build tests" ON)
+
+if(BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
