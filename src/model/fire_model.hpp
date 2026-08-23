@@ -9,7 +9,7 @@ namespace fire {
 class FireModel {
 public:
   static constexpr int MAX_HEAT = 255;
-  static constexpr float DEFAULT_IGNITION_INTENSITY = 0.7f;
+  static constexpr float DEFAULT_IGNITION_INTENSITY = 0.85f;
   static constexpr int DEFAULT_COOLING_SPEED = 3;
   static constexpr float DEFAULT_WIND = 0.0f;
 

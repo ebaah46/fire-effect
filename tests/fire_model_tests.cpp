@@ -44,21 +44,40 @@ TEST(FireModelTest, clearResetsAllHeatToZero)
 // 3. Upward propagation of heat
 // =============================================================================
 
-TEST(FireModelTest, heatPropagatesUpward)
-{
-    fire::FireModel model(80, 60);
-    model.setIgnitionIntensity(0.8f);
+TEST(FireModelTest, heatPropagatesUpward) {
+  fire::FireModel model(80, 60);
+  model.setIgnitionIntensity(0.8f);
 
-    // Run enough frames for heat to spread upward
-    for (int i = 0; i < 150; ++i) {
-        model.update();
+  for (int i = 0; i < 150; ++i) {
+    model.update();
+  }
+
+  const auto *ptr = model.data();
+  const auto *midRow =
+      ptr + static_cast<std::size_t>((model.height() / 2) * model.width());
+  bool hasHeat =
+      std::any_of(midRow, midRow + model.width(), [](auto v) { return v > 0; });
+  EXPECT_TRUE(hasHeat);
+}
+
+// =============================================================================
+// 4. Wind interfaces correctly
+// =============================================================================
+
+TEST(FireModelTest, windDoesNotCauseOutOfBoundsValues) {
+  // Smoke test: run both wind directions and verify all values stay in range.
+  for (float w : {-1.0f, -0.5f, 0.0f, 0.5f, 1.0f}) {
+    fire::FireModel model(40, 30);
+    model.setIgnitionIntensity(0.5f);
+    model.setWind(w);
+    for (int i = 0; i < 100; ++i) {
+      model.update();
     }
-
-    // A row above the bottom should have accumulated heat
-    const auto* ptr = model.data();
-    const auto* midRow =
-        ptr + static_cast<std::size_t>((model.height() / 2) * model.width());
-    bool hasHeat = std::any_of(midRow, midRow + model.width(),
-                                [](auto v) { return v > 0; });
-    EXPECT_TRUE(hasHeat);
+    const auto *ptr = model.data();
+    const std::size_t total = static_cast<std::size_t>(model.width()) *
+                              static_cast<std::size_t>(model.height());
+    for (std::size_t j = 0; j < total; ++j) {
+      EXPECT_LE(ptr[j], fire::FireModel::MAX_HEAT);
+    }
+  }
 }
