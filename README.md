@@ -19,7 +19,7 @@ conan install . --output-folder build --build=missing
 
 # 2. Configure with CMake
 cmake -S . -B build -G Ninja \
-    -DCMAKE_TOOLCHAIN_FILE=build/generators/conan_toolchain.cmake
+    -DCMAKE_TOOLCHAIN_FILE=build/generators/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
 
 # 3. Build
 cmake --build build
