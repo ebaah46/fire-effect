@@ -13,7 +13,7 @@ class ConanApplication(ConanFile):
         # rather than the default
         #   build/build/Release/generators/conan_toolchain.cmake.
         self.folders.build = "build"
-        self.folders.generators = "build/generators"
+        self.folders.generators = "generators"
 
     def generate(self):
         tc = CMakeToolchain(self)
