@@ -53,6 +53,11 @@ void FireController::setCoolingSpeed(int speed) {
   emit coolingSpeedChanged();
 }
 
+void FireController::setWind(float wind) {
+  m_model.setWind(wind);
+  emit windChanged();
+}
+
 void FireController::itemChange(ItemChange change,
                                 const ItemChangeData &value) {
   if (change == ItemSceneChange) {

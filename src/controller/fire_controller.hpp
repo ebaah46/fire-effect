@@ -18,6 +18,7 @@ class FireController : public QQuickItem {
       float intensity READ intensity WRITE setIntensity NOTIFY intensityChanged)
   Q_PROPERTY(int coolingSpeed READ coolingSpeed WRITE setCoolingSpeed NOTIFY
                  coolingSpeedChanged)
+  Q_PROPERTY(float wind READ wind WRITE setWind NOTIFY windChanged)
   Q_PROPERTY(int fps READ fps NOTIFY fpsChanged)
 
 public:
@@ -35,6 +36,7 @@ public:
   [[nodiscard]] int coolingSpeed() const noexcept {
     return m_model.coolingSpeed();
   }
+  [[nodiscard]] float wind() const noexcept { return m_model.wind(); }
   [[nodiscard]] int fps() const noexcept { return m_fps; }
 
 public slots:
@@ -42,12 +44,14 @@ public slots:
   void setGridHeight(int h);
   void setIntensity(float intensity);
   void setCoolingSpeed(int speed);
+  void setWind(float wind);
 
 signals:
   void gridWidthChanged();
   void gridHeightChanged();
   void intensityChanged();
   void coolingSpeedChanged();
+  void windChanged();
   void fpsChanged();
 
 protected:

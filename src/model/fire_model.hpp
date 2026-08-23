@@ -1,7 +1,6 @@
 #ifndef FIRE_MODEL_HPP
 #define FIRE_MODEL_HPP
 
-#include <algorithm>
 #include <cstdint>
 #include <vector>
 
@@ -9,9 +8,10 @@ namespace fire {
 
 class FireModel {
 public:
-    static constexpr int MAX_HEAT = 255;
-    static constexpr float DEFAULT_IGNITION_INTENSITY = 0.4f;
-    static constexpr int DEFAULT_COOLING_SPEED = 1;
+  static constexpr int MAX_HEAT = 255;
+  static constexpr float DEFAULT_IGNITION_INTENSITY = 0.7f;
+  static constexpr int DEFAULT_COOLING_SPEED = 3;
+  static constexpr float DEFAULT_WIND = 0.0f;
 
     explicit FireModel(int width, int height) noexcept;
     ~FireModel() noexcept = default;
@@ -30,8 +30,11 @@ public:
     void setIgnitionIntensity(float intensity) noexcept;
     [[nodiscard]] float ignitionIntensity() const noexcept { return m_ignitionIntensity; }
 
-    void setCoolingSpeed(int speed) noexcept;
-    [[nodiscard]] int coolingSpeed() const noexcept { return m_coolingSpeed; }
+  void setCoolingSpeed(int speed) noexcept;
+  [[nodiscard]] int coolingSpeed() const noexcept { return m_coolingSpeed; }
+
+  void setWind(float wind) noexcept;
+  [[nodiscard]] float wind() const noexcept { return m_wind; }
 
 private:
     [[nodiscard]] inline std::uint8_t randomByte() noexcept
@@ -42,12 +45,13 @@ private:
         return static_cast<std::uint8_t>(m_rngState >> 56);
     }
 
-    int m_width;
-    int m_height;
-    float m_ignitionIntensity;
-    int m_coolingSpeed;
-    std::vector<std::uint8_t> m_grid;
-    std::uint64_t m_rngState;
+  int m_width;
+  int m_height;
+  float m_ignitionIntensity;
+  int m_coolingSpeed;
+  float m_wind;
+  std::vector<std::uint8_t> m_grid;
+  std::uint64_t m_rngState;
 };
 
 }  // namespace fire
