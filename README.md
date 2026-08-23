@@ -33,9 +33,10 @@ The build generates `build/compile_commands.json` for IDE code intelligence (cla
 src/
 ├── main.cpp                 Application entry point
 ├── model/
-│   └── fire_model.hpp/cpp   Pure C++ math — no Qt dependencies
+│   ├── fire_model.hpp/cpp   Pure C++ math — no Qt dependencies
+│   └── fire_palette.hpp     Heat-indexed RGBA color lookup table
 └── controller/
-    └── fire_controller.hpp   QQuickItem subclass bridging Model → View
+    └── fire_controller.hpp/cpp   QQuickItem subclass bridging Model → View
 
 qml/
 └── Main.qml                 QML scene rendering the fire texture
