@@ -25,22 +25,9 @@ package. Install them with your distro's package manager **before** building.
 ### Debian / Ubuntu / Linux Mint
 
 ```sh
-sudo apt install \
-    libgl1-mesa-dev \
-    libxkbcommon-dev \
-    libfontconfig1-dev \
-    libxcb-*-dev \
-    libxcb-keysyms1-dev \
-    libxcb-image0-dev \
-    libxcb-shm0-dev \
-    libxcb-icccm4-dev \
-    libxcb-sync-dev \
-    libxcb-xfixes0-dev \
-    libxcb-shape0-dev \
-    libxcb-randr0-dev \
-    libxcb-render-util0-dev \
-    libxcb-xinerama0-dev \
-    libxcb-xkb-dev
+sudo apt update && sudo apt install -y xorg-dev \
+    libxcb-util-dev \
+    build-essential
 ```
 
 ## Conan Profile
@@ -55,8 +42,8 @@ conan profile detect
 [settings]
 os=Linux
 arch=x86_64
-compiler=clang
-compiler.version=<your-clang-version>
+compiler=<clang or your compiler>
+compiler.version=<your-clang-version or your compiler version>
 compiler.libcxx=libc++
 build_type=Release
 ```
@@ -65,6 +52,8 @@ build_type=Release
 > profile does not need to specify it explicitly.
 
 ## Build
+
+If you encounter any issues with missing system packages when you run the conan command below, you can manually install them via your distro's package manager. Or set the `tools.system.package_manager` option to `install` in your Conan profile.
 
 ```sh
 # 1. Install Qt6 and GTest dependencies via Conan
@@ -77,7 +66,11 @@ cmake -S . -B build -G Ninja \
 # 3. Build
 cmake --build build
 ```
+You may add the cmake flag -DBUILD_TESTING=ON to build tests and -DBUILD_TESTING=OFF to skip building tests.
+The build generates `build/compile_commands.json` for IDE code intelligence
+(clangd, etc.).
 
+<<<<<<< HEAD
 The build generates `build/compile_commands.json` for IDE code intelligence
 (clangd, etc.).
 
@@ -85,11 +78,16 @@ The build generates `build/compile_commands.json` for IDE code intelligence
 > activates only the Qt modules the fire effect needs (`qtdeclarative`,
 > `qtshadertools`) and trims the rest. You will see informational messages
 > like `"Conan: Component target declared 'Qt6::Widgets'"` and warnings
+=======
+> **Note on CMake configure output:** The Conan recipe in `conanfile.py`
+> activates only the Qt modules the fire effect needs (`qtdeclarative`,
+> `qtshadertools`) and trims the rest. You will see informational messages
+> like `"Conan: Component target declared 'Qt6::Widgets'"` and messages
 > about QML plugin link targets (e.g. `qtquickcontrols2plugin`) that do
 > not exist in the current scope. These are expected — the missing targets
 > are dynamic plugins that the QML engine loads at runtime, and the project
 > explicitly disables the static import scan via
-> `QT_QML_MODULE_NO_IMPORT_SCAN`.
+> `QT_QML_MODULE_NO_IMPORT_SCAN` used in the `CMakeLists.txt`.
 
 ## Running
 
@@ -110,6 +108,7 @@ QT_QPA_PLATFORM=wayland ./build/fire_effect
 
 The `qtwayland` Conan module must be available for this to work.
 
+You can also run the tests by running `ctest` in the `build` directory.
 ## Architecture
 
 ```
