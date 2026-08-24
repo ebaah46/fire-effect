@@ -1,17 +1,11 @@
-include(FetchContent)
-FetchContent_Declare(
-    googletest
-    URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
-)
-
-FetchContent_MakeAvailable(googletest)
+find_package(GTest REQUIRED)
 
 add_library(FireModelLib STATIC ../src/model/fire_model.cpp)
 target_include_directories(FireModelLib PUBLIC ../src/model)
 
 add_executable(FireModelTests fire_model_tests.cpp)
 
-target_link_libraries(FireModelTests PRIVATE gtest_main FireModelLib)
+target_link_libraries(FireModelTests PRIVATE GTest::gtest_main FireModelLib)
 
 include(GoogleTest)
 gtest_discover_tests(FireModelTests)
