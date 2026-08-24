@@ -3,3 +3,6 @@
 
 requirements:
   - "qt/6.11.1"
+
+test_requirements:
+  - "gtest/1.14.0"

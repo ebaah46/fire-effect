@@ -39,11 +39,17 @@ target_link_libraries(fire_effect PRIVATE
 qt_add_qml_module(fire_effect
     URI FireEffect
     VERSION 1.0
+    RESOURCE_PREFIX "/qt/qml"
+    NO_GENERATE_EXTRA_QMLDIRS
     QML_FILES
         qml/Main.qml
     SOURCES
         src/controller/fire_controller.cpp
 )
+
+# QML plugins are loaded dynamically at runtime by the QML engine.
+# Prevent Qt plugin import scanning — the Qt Conan packages
+set_property(TARGET fire_effect PROPERTY QT_QML_MODULE_NO_IMPORT_SCAN TRUE)
 
 qt_finalize_executable(fire_effect)
 

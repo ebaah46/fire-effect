@@ -24,7 +24,14 @@ class ConanApplication(ConanFile):
         for req in self.conan_data.get("requirements", []):
             self.requires(req)
 
+    def build_requirements(self):
+        for req in self.conan_data.get("test_requirements", []):
+            self.test_requires(req)
+
     def configure(self):
+        # Align the C++ standard with the project (CMakeLists.txt sets C++20)
+        self.settings.compiler.cppstd = "20"
+
         # Start from minimal Qt: only the essential modules (Core, Gui, etc.)
         self.options["qt"].shared = True
         self.options["qt"].essential_modules = True
