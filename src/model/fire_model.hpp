@@ -6,6 +6,30 @@
 
 namespace fire {
 
+// FireModel — the classic demoscene fire simulation.
+//
+// Each cell in the grid holds a heat value from 0 (cold) to 255 (MAX_HEAT).
+// The simulation runs in-place, bottom to top, one row at a time.
+//
+// Algorithm per call to update():
+//
+//   1. Ignite — randomly set cells on the bottom row to MAX_HEAT.
+//      ignitionIntensity controls how many cells catch fire each frame.
+//
+//   2. Spread — for every pixel above the bottom, compute its new heat as
+//      the average of the three cells below it (left, center, right) plus
+//      the cell two rows below.  This averages to a rising column of heat
+//      that decays the further it travels from the source.
+//
+//      Wind shifts the sampling window horizontally: wind=+1 shifts the
+//      center left, so heat drifts rightward as it rises.
+//
+//   3. Cool — subtract a random amount of heat (0 to coolingSpeed * 3)
+//      from each cell, then clamp to [0, 255].
+//
+// The bottom-to-top order is intentional: each pixel depends only on pixels
+// below it, which have already been updated for this frame.
+
 class FireModel {
 public:
   static constexpr int MAX_HEAT = 255;

@@ -7,6 +7,27 @@
 
 #include "fire_model.hpp"
 
+// ---------------------------------------------------------------------------
+// FireController — bridges the fire simulation to the Qt Quick scene graph.
+//
+// The class owns a pure-C++ FireModel and drives one simulation step per
+// frame by connecting to QQuickWindow::afterAnimating. After each step it
+// maps the model's heat grid through a fire palette into a pre-allocated
+// QImage (Format_ARGB32_Premultiplied), then calls update() to schedule a
+// scene graph repaint.
+//
+// Painting is done in updatePaintNode() via a QSGSimpleTextureNode.  Each
+// frame the current QImage is uploaded to GPU memory through
+// createTextureFromImage() — no intermediate copies, direct from CPU image
+// to GPU texture.
+//
+// Exposed QML properties:
+//   gridWidth/Height   — simulation grid size (reallocates model + image)
+//   intensity          — ignition intensity (0–1) and visual brightness
+//   coolingSpeed       — per-frame heat decay (0–5)
+//   wind               — horizontal heat drift (-5–5)
+//   fps                — measured frame rate, updated twice per second
+// ---------------------------------------------------------------------------
 class FireController : public QQuickItem {
   Q_OBJECT
   QML_ELEMENT
