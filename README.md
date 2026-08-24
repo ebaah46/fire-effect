@@ -70,15 +70,6 @@ You may add the cmake flag -DBUILD_TESTING=ON to build tests and -DBUILD_TESTING
 The build generates `build/compile_commands.json` for IDE code intelligence
 (clangd, etc.).
 
-<<<<<<< HEAD
-The build generates `build/compile_commands.json` for IDE code intelligence
-(clangd, etc.).
-
-> **Note on CMake configure output:** The Conan recipe in `conanfile.py`
-> activates only the Qt modules the fire effect needs (`qtdeclarative`,
-> `qtshadertools`) and trims the rest. You will see informational messages
-> like `"Conan: Component target declared 'Qt6::Widgets'"` and warnings
-=======
 > **Note on CMake configure output:** The Conan recipe in `conanfile.py`
 > activates only the Qt modules the fire effect needs (`qtdeclarative`,
 > `qtshadertools`) and trims the rest. You will see informational messages
